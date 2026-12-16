@@ -1,6 +1,7 @@
 {
   "name": "creating-access-site",
   "version": "1.0.0",
+  "packageManager": "pnpm@12.29.0",
   "browserslist": [
     "> 0.5%",
     "not IE 11"
@@ -11,37 +12,27 @@
     "serve": "eleventy --serve",
     "bench": "DEBUG=Eleventy:Benchmark* eleventy",
     "build": "eleventy",
-    "clean": "del-cli _site",
+    "clean": "node -e \"require('node:fs').rmSync('_site', { recursive: true, force: true })\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "Wayne Graham",
   "license": "MIT",
-  "description": "A clean and simple Eleventy 2 starter with Bootstrap",
+  "description": "Static archive of the Creating Access to HBCU Library Alliance Archives project",
   "devDependencies": {
-    "@11ty/eleventy": "^2.0.1",
-    "@11ty/eleventy-img": "^3.1.8",
-    "@11ty/eleventy-navigation": "^0.3.5",
-    "@11ty/eleventy-plugin-rss": "^1.2.0",
-    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
-    "@11ty/eleventy-plugin-vite": "^4.0.0",
+    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@11ty/eleventy-plugin-vite": "^8.0.0",
     "autoprefixer": "^10.7.1",
-    "cssnano": "^7.1.9",
-    "del-cli": "^5.1.0",
     "luxon": "^3.7.2",
-    "markdown-it": "^14.3.4",
-    "markdown-it-anchor": "^9.2.1",
-    "markdown-it-attrs": "^4.5.0",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-attrs": "^5.0.1",
     "markdown-it-implicit-figures": "^0.12.0",
-    "node-addon-api": "^8.9.2",
-    "node-gyp": "^13.2.0",
-    "npm-run-all": "^4.1.5",
     "sass": "^1.109.0",
-    "striptags": "^3.2.0",
-    "vite": "^5.4.21"
+    "striptags": "^3.2.0"
   },
   "dependencies": {
-    "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.9"
   }
 }

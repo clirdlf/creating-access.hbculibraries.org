@@ -8,14 +8,14 @@ This project uses [11ty](https://www.11ty.dev/) to generate the site and does a 
 
 ## Local Development
 
-* [npm](https://www.npmjs.com/)
+* [Node.js 26](https://nodejs.org/) and [pnpm 12](https://pnpm.io/)
 * [vscode](https://code.visualstudio.com/)
 * [git](https://www.git-scm.com/)
 
 * Clone the repo (`git clone git@github.com:clirdlf/creating-access.hbculibraries.org.git`)
 * Open the project in VSCode (`cd creating-access.hbculibraries.org && code .`)
-* Install the dependencies (`npm install`)
-* Start the dev server (`npm start`)
+* Install the dependencies (`pnpm install --frozen-lockfile`)
+* Start the dev server (`pnpm start`)
 * View the awesomeness <http://localhost:8080>
 
 Once you have made your changes, push to github and GitHub actions will build the site for production.

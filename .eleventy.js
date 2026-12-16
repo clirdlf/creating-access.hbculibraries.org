@@ -1,7 +1,5 @@
 const path = require('path');
-const { resolve } = require('path')
 // markdownit additions
-const markdownIt = require('markdown-it')
 const markdownItAttrs = require('markdown-it-attrs')
 const markdownItAnchor = require('markdown-it-anchor')
 const implicitFigures = require('markdown-it-implicit-figures');
@@ -9,13 +7,10 @@ const implicitFigures = require('markdown-it-implicit-figures');
 const striptags = require('striptags')
 const { DateTime } = require('luxon')
 
-const EleventyPluginNavigation = require('@11ty/eleventy-navigation')
-const EleventyPluginRss = require('@11ty/eleventy-plugin-rss')
-const EleventyVitePlugin = require("@11ty/eleventy-plugin-vite");
+const EleventyPluginRss = require('@11ty/eleventy-plugin-rss').default
+const EleventyVitePlugin = require('@11ty/eleventy-plugin-vite').default
 
 const pluginImages = require("./eleventy.images.js");
-
-const githubPath = 'creating-access.hbculibraries.org';
 
 function extractExcerpt(article) {
   if (!article.hasOwnProperty('templateContent')) {
@@ -38,46 +33,14 @@ function extractExcerpt(article) {
 
 module.exports = function(eleventyConfig) {
     eleventyConfig.addPassthroughCopy("src/assets/");
-    eleventyConfig.addPassthroughCopy("CNAME");
-
     eleventyConfig.addPlugin(pluginImages);
-    eleventyConfig.addPlugin(EleventyPluginNavigation)
     eleventyConfig.addPlugin(EleventyPluginRss)
 
     eleventyConfig.addPlugin(EleventyVitePlugin, {
-      tempFolderName: ".11ty-vite", // Default name of the temp folder
-
-      // base: 'creating-access.hbculibraries.org',
-
-      root: path.resolve(__dirname, "src"),
-  
-      // Options passed to the Eleventy Dev Server
-      // e.g. domdiff, enabled, etc.
-  
-      // Added in Vite plugin v2.0.0
-      serverOptions: {},
-  
-      // Defaults are shown:
       viteOptions: {
-        // base: githubPath,
-        clearScreen: false,
-        appType: "mpa", // New in v2.0.0
         assetsInclude: ['**/*.xml', '**/*.txt', 'CNAME'],
-        
-        server: {
-          mode: "development",
-          middlewareMode: true,
-        },
-  
-        build: {
-          mode: "production",
-        },
-  
-        // New in v2.0.0
         resolve: {
           alias: {
-            // Allow references to `node_modules` folder directly
-            "/node_modules": path.resolve(".", "node_modules"),
             "~bootstrap": path.resolve(__dirname, "node_modules/bootstrap"),
           },
         },
@@ -95,13 +58,6 @@ module.exports = function(eleventyConfig) {
 
 		return array.slice(0, n);
 	});
-
-  eleventyConfig.addFilter("dateToISO", (date) => {
-    return DateTime.fromJSDate(date, { zone: 'utc' }).toISO({
-      includeOffset: false,
-      suppressMilliseconds: true
-    })
-  });
 
   // Customize Markdown library settings:
   eleventyConfig.amendLibrary('md', (mdLib) => {
@@ -128,11 +84,6 @@ module.exports = function(eleventyConfig) {
     })
   })
 
-  // https://github.com/11ty/eleventy/issues/543#issuecomment-1005914243
-  eleventyConfig.addFilter('markdownify', (str) => {
-    return markdownItRenderer.render(str)
-  })
-
     // shortcodes
     //https://dev.to/jonoyeong/excerpts-with-eleventy-4od8
     eleventyConfig.addShortcode('excerpt', (article) => extractExcerpt(article))
@@ -152,7 +103,5 @@ module.exports = function(eleventyConfig) {
         templateFormats: ["njk", "md"],
         htmlTemplateEngine: "njk",
         markdownTemplateEngine: "njk",
-        // important for github pages build (subdirectory):
-        // pathPrefix: githubPath
       };
 };

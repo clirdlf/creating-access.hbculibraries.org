@@ -1,5 +1,5 @@
 const path = require("path");
-const eleventyImage = require("@11ty/eleventy-img");
+const { default: eleventyImage, generateHTML } = require("@11ty/eleventy-img");
 
 function relativeToInputPath(inputPath, relativeFilePath) {
 	let split = inputPath.split("/");
@@ -47,6 +47,6 @@ module.exports = function(eleventyConfig) {
 			decoding: "async",
 		};
 
-		return eleventyImage.generateHTML(metadata, imageAttributes);
+		return generateHTML(metadata, imageAttributes);
 	});
 };

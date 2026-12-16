@@ -11,16 +11,16 @@ eleventyExcludeFromCollections: true
     <author>
         <name>{{ site.title }}</name>
     </author>
-    {% if collections.posts %}
-    <updated>{{ collections.posts | rssLastUpdatedDate }}</updated>
+    {% if collections.post %}
+    <updated>{{ collections.post | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
     {% endif %}
     <id>{{ site.url }}/</id>
-    {%- for post in collections.posts | reverse -%}
+    {%- for post in collections.post | reverse -%}
     {% set absolutePostUrl %}{{ post.url | url | absoluteUrl(site.url) }}{% endset %}
         <entry>
             <title>{{ post.data.title }}</title>
             <link href="{{ absolutePostUrl }}"/>
-            <updated>{{ post.date | rssDate }}</updated>
+            <updated>{{ post.date | dateToRfc3339 }}</updated>
             <id>{{ absolutePostUrl }}</id>
             <content type="html"><![CDATA[
                 {{ post.templateContent | htmlToAbsoluteUrls(absolutePostUrl) | safe }}

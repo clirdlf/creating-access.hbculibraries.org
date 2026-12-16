@@ -31,29 +31,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Cache node modules
-        id: cache-npm
-        uses: actions/cache@v6
-        env:
-          cache-name: cache-node-modules
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
         with:
-          # npm cache files are stored in `~/.npm` on Linux/macOS
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
-      - if: ${{ steps.cache-npm.outputs.cache-hit != 'true' }}
-        name: List the state of node modules
-        continue-on-error: true
-        run: npm list
+          cache: true
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
           node-version: 26
-      - run: npm install
-      - run: npm run build
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
